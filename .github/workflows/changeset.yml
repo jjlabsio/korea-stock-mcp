@@ -1,0 +1,28 @@
+name: Changeset
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  changeset-check:
+    # The release PR deletes changesets, so it cannot pass this check.
+    if: github.event.pull_request.user.login != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - run: npm ci --ignore-scripts
+
+      - name: Require a changeset for shipped changes
+        run: npx changeset status --since=origin/main

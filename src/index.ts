@@ -1,4 +1,4 @@
-#!/usr/bin/env node --max-old-space-size=4096
+#!/usr/bin/env node
 
 import dotenv from "dotenv";
 dotenv.config({ override: true, quiet: true });

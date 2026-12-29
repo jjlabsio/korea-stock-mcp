@@ -17,7 +17,8 @@
     "watch": "tsc --watch",
     "dev": "node --watch --import tsx/esm src/index.ts",
     "inspect": "npx @modelcontextprotocol/inspector tsx src/index.ts",
-    "generate-corp-codes": "tsx scripts/generate-corp-codes.ts"
+    "generate-corp-codes": "tsx scripts/generate-corp-codes.ts",
+    "test:package": "tsx scripts/smoke-test-package.ts"
   },
   "keywords": [],
   "author": "jjlabsio",

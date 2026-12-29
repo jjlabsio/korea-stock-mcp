@@ -27,6 +27,9 @@ jobs:
 
       - run: npm run build
 
+      - name: Verify packaged server starts
+        run: npm run test:package
+
       - name: Create Release PR or Publish
         uses: changesets/action@v1
         with:
